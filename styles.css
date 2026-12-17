@@ -177,18 +177,26 @@ footer {
     font-size: 0.95em;
 }
 /* Photo ajoutée par le client sur l'aperçu */
+/* Photo ajoutée par le client centrée sur le corps du mug */
 #apercu-photo {
     position: absolute;
-    width: 90px;
-    height: 90px;
+    width: 75px;
+    height: 75px;
     object-fit: cover;
-    border-radius: 8px;
-    top: 85px;
+    border-radius: 6px;
+    top: 95px;
+    left: 95px; /* Décale légèrement à gauche pour compenser l'anse du mug */
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    mix-blend-mode: multiply;
+
 }
 
-/* On décale légèrement le texte vers le bas pour ne pas cacher la photo */
+/* Texte centré juste sous la photo */
 #apercu-texte {
-    bottom: 65px;
+    bottom: 85px;
+    left: 62px; /* Même alignement que la photo */
+    width: 140px;
+    
 }
+
 
