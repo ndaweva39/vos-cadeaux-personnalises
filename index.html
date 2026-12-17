@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vos Cadeaux Personnalisés - Sénégal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Vos Cadeaux Personnalisés</h1>
+        <p>Offrez un souvenir unique, livré partout au Sénégal 🇸🇳</p>
+        <nav>
+            <a href="#produits">Nos Produits</a>
+            <a href="#personnaliser">Personnaliser</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="produits">
+        <h2>Nos Cadeaux Phares</h2>
+        <div class="grille-produits">
+            <article class="carte">
+                <h3>Mug Personnalisé</h3>
+                <p>Ajoutez votre photo ou votre prénom sur un mug en céramique.</p>
+                <p class="prix">3 500 FCFA</p>
+            </article>
+
+            <article class="carte">
+                <h3>T-shirt Personnalisé</h3>
+                <p>100% coton, impression haute qualité de votre texte ou image.</p>
+                <p class="prix">6 000 FCFA</p>
+            </article>
+
+            <article class="carte">
+                <h3>Porte-clé Personnalisé</h3>
+                <p>Un petit cadeau pratique à emporter partout avec soi.</p>
+                <p class="prix">2 000 FCFA</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="personnaliser">
+        <h2>Créez votre cadeau maintenant</h2>
+        <form>
+            <label for="produit">Choisissez un produit :</label>
+            <select id="produit" name="produit">
+                <option value="mug">Mug Personnalisé - 3 500 FCFA</option>
+                <option value="tshirt">T-shirt Personnalisé - 6 000 FCFA</option>
+                <option value="portecle">Porte-clé Personnalisé - 2 000 FCFA</option>
+            </select>
+
+            <label for="texte">Votre texte à imprimer :</label>
+            <input type="text" id="texte" name="texte" placeholder="Ex: Joyeux anniversaire Fatou !">
+
+            <label for="photo">Ajoutez votre photo :</label>
+            <input type="file" id="photo" name="photo" accept="image/*">
+
+            <button type="submit">Commander (Livraison Sénégal)</button>
+        </form>
+    </section>
+
+    <footer id="contact">
+        <p>Livraison rapide à Dakar, Guédiawaye et partout au Sénégal (Wave / Orange Money).</p>
+    </footer>
+
+</body>
+</html>
