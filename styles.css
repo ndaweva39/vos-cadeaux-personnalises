@@ -146,3 +146,33 @@ footer {
     max-width: 140px;
     word-wrap: break-word;
 }
+/* Bannière d'accueil et garanties */
+.banniere {
+    padding: 30px 10px 15px 10px;
+}
+
+.bouton-hero {
+    display: inline-block;
+    margin-top: 15px;
+    background-color: #1d3557;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.bouton-hero:hover {
+    background-color: #457b9d;
+}
+
+.garanties {
+    background-color: #1d3557;
+    color: white;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px 20px;
+    flex-wrap: wrap;
+    font-size: 0.95em;
+}
