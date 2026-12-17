@@ -176,3 +176,19 @@ footer {
     flex-wrap: wrap;
     font-size: 0.95em;
 }
+/* Photo ajoutée par le client sur l'aperçu */
+#apercu-photo {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    top: 85px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* On décale légèrement le texte vers le bas pour ne pas cacher la photo */
+#apercu-texte {
+    bottom: 65px;
+}
+

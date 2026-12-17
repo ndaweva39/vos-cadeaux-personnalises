@@ -12,3 +12,14 @@ selectProduit.addEventListener("change", function () {
 inputTexte.addEventListener("input", function () {
     apercuTexte.textContent = inputTexte.value || "Votre texte ici";
 });
+const inputPhoto = document.getElementById("photo");
+const apercuPhoto = document.getElementById("apercu-photo");
+
+// Afficher la photo choisie par le client en direct
+inputPhoto.addEventListener("change", function () {
+    const fichier = inputPhoto.files[0];
+    if (fichier) {
+        apercuPhoto.src = URL.createObjectURL(fichier);
+        apercuPhoto.style.display = "block";
+    }
+});
