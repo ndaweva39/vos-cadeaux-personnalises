@@ -44,29 +44,40 @@
         </div>
     </section>
 
-    <section id="personnaliser">
+     <section id="personnaliser">
         <h2>Créez votre cadeau maintenant</h2>
-        <form>
-            <label for="produit">Choisissez un produit :</label>
-            <select id="produit" name="produit">
-                <option value="mug">Mug Personnalisé - 3 500 FCFA</option>
-                <option value="tshirt">T-shirt Personnalisé - 6 000 FCFA</option>
-                <option value="portecle">Porte-clé Personnalisé - 2 000 FCFA</option>
-            </select>
+        
+        <div class="zone-creation">
+            <!-- Aperçu visuel en direct -->
+            <div class="apercu-boite">
+                <img id="apercu-image" src="images/mug.jpg" alt="Aperçu du cadeau">
+                <span id="apercu-texte">Votre texte ici</span>
+            </div>
 
-            <label for="texte">Votre texte à imprimer :</label>
-            <input type="text" id="texte" name="texte" placeholder="Ex: Joyeux anniversaire Fatou !">
+            <!-- Formulaire -->
+            <form>
+                <label for="produit">Choisissez un produit :</label>
+                <select id="produit" name="produit">
+                    <option value="images/mug.jpg">Mug Personnalisé - 3 500 FCFA</option>
+                    <option value="images/tshirt.jpg">T-shirt Personnalisé - 6 000 FCFA</option>
+                    <option value="images/portecle.jpg">Porte-clé Personnalisé - 2 000 FCFA</option>
+                </select>
 
-            <label for="photo">Ajoutez votre photo :</label>
-            <input type="file" id="photo" name="photo" accept="image/*">
+                <label for="texte">Votre texte à imprimer :</label>
+                <input type="text" id="texte" name="texte" maxlength="25" placeholder="Ex: Joyeux anniversaire Fatou !">
 
-            <button type="submit">Commander (Livraison Sénégal)</button>
-        </form>
+                <label for="photo">Ajoutez votre photo :</label>
+                <input type="file" id="photo" name="photo" accept="image/*">
+
+                <button type="submit">Commander (Livraison Sénégal)</button>
+            </form>
+        </div>
     </section>
 
     <footer id="contact">
         <p>Livraison rapide à Dakar, Guédiawaye et partout au Sénégal (Wave / Orange Money).</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
