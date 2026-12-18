@@ -3,15 +3,30 @@ const inputTexte = document.getElementById("texte");
 const apercuImage = document.getElementById("apercu-image");
 const apercuTexte = document.getElementById("apercu-texte");
 
-// Changer l'image quand on change de produit
+const apercuBoite = document.querySelector(".apercu-boite");
+apercuBoite.classList.add("style-mug"); // Style par défaut au démarrage
+
+// Changer l'image ET le placement selon le produit choisi
 selectProduit.addEventListener("change", function () {
     apercuImage.src = selectProduit.value;
-});
 
+    // On retire les anciens styles
+    apercuBoite.classList.remove("style-mug", "style-tshirt", "style-portecle");
+
+    // On applique le style adapté au produit choisi
+    if (selectProduit.value.includes("mug")) {
+        apercuBoite.classList.add("style-mug");
+    } else if (selectProduit.value.includes("tshirt")) {
+        apercuBoite.classList.add("style-tshirt");
+    } else if (selectProduit.value.includes("portecle")) {
+        apercuBoite.classList.add("style-portecle");
+    }
+});
 // Afficher le texte en direct quand le client écrit
 inputTexte.addEventListener("input", function () {
     apercuTexte.textContent = inputTexte.value || "Votre texte ici";
 });
+
 const inputPhoto = document.getElementById("photo");
 const apercuPhoto = document.getElementById("apercu-photo");
 
@@ -39,5 +54,6 @@ formulaire.addEventListener("submit", function (event) {
     const urlWhatsApp = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(message);
     window.open(urlWhatsApp, "_blank");
 });
+
 
 

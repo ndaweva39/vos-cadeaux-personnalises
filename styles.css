@@ -206,6 +206,50 @@ footer {
     line-height: 1.6;
     font-size: 1.05em;
 }
+/* Réglages spécifiques par produit */
+
+/* 1. Pour le Mug (par défaut) */
+.apercu-boite.style-mug #apercu-photo {
+    width: 75px;
+    height: 75px;
+    border-radius: 6px;
+    top: 95px;
+    left: 95px;
+}
+.apercu-boite.style-mug #apercu-texte {
+    bottom: 85px;
+    left: 62px;
+    width: 140px;
+}
+
+/* 2. Pour le T-shirt */
+.apercu-boite.style-tshirt #apercu-photo {
+    width: 85px;
+    height: 85px;
+    border-radius: 6px;
+    top: 85px;
+    left: 107px;
+}
+.apercu-boite.style-tshirt #apercu-texte {
+    bottom: 85px;
+    left: 80px;
+    width: 140px;
+}
+
+/* 3. Pour le Porte-clé (Photo ronde et centrée sur le disque blanc) */
+.apercu-boite.style-portecle #apercu-photo {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%; /* Rend la photo parfaitement ronde ! */
+    top: 100px;
+    left: 118px;
+}
+.apercu-boite.style-portecle #apercu-texte {
+    bottom: 65px;
+    left: 95px;
+    width: 140px;
+    font-size: 0.95em;
+}
 
 
 
