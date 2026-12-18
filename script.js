@@ -39,19 +39,79 @@ inputPhoto.addEventListener("change", function () {
     }
 });
 const formulaire = document.querySelector("form");
+const listePanier = document.getElementById("liste-panier");
+const compteurPanier = document.getElementById("compteur-panier");
+const totalPrixEl = document.getElementById("total-prix");
+const btnWhatsApp = document.getElementById("btn-commander-whatsapp");
 
+let panier = [];
+
+// 1. Ajouter un cadeau au panier
 formulaire.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const produitChoisi = selectProduit.options[selectProduit.selectedIndex].text;
-    const texteClient = inputTexte.value || "Aucun texte";
-    const nomClient = document.getElementById("nom").value;
-    const adresseClient = document.getElementById("adresse").value;
+    const optionChoisie = selectProduit.options[selectProduit.selectedIndex];
+    const nomProduit = optionChoisie.text.split(" - ")[0];
+    const prix = parseInt(optionChoisie.text.split(" - ")[1].replace(/\D/g, ""));
+    const texteClient = inputTexte.value || "Sans texte";
+
+    panier.push({ nom: nomProduit, prix: prix, texte: texteClient });
+    afficherPanier();
+
+    // Réinitialise uniquement le texte pour le prochain cadeau
+    inputTexte.value = "";
+    apercuTexte.textContent = "Votre texte ici";
+});
+
+// 2. Afficher le contenu du panier et calculer le total
+function afficherPanier() {
+    listePanier.innerHTML = "";
+    let total = 0;
+
+    panier.forEach((article, index) => {
+        total += article.prix;
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <span><strong>${article.nom}</strong><br><small>"${article.texte}" - ${article.prix} FCFA</small></span>
+            <button type="button" class="btn-supprimer" onclick="supprimerArticle(${index})">X</button>
+        `;
+        listePanier.appendChild(li);
+    });
+
+    if (panier.length === 0) {
+        listePanier.innerHTML = "<li>Votre panier est vide.</li>";
+        btnWhatsApp.style.display = "none";
+    } else {
+        btnWhatsApp.style.display = "block";
+    }
+
+    compteurPanier.textContent = panier.length;
+    totalPrixEl.textContent = total.toLocaleString("fr-FR");
+}
+
+// 3. Supprimer un article du panier
+function supprimerArticle(index) {
+    panier.splice(index, 1);
+    afficherPanier();
+}
+
+// 4. Envoyer tout le panier sur WhatsApp
+btnWhatsApp.addEventListener("click", function () {
+    const nomClient = document.getElementById("nom").value || "Non précisé";
+    const adresseClient = document.getElementById("adresse").value || "Non précisée";
+
+    let detailsCommande = "";
+    let total = 0;
+
+    panier.forEach((art, i) => {
+        total += art.prix;
+        detailsCommande += `${i + 1}. ${art.nom} ("${art.texte}") : ${art.prix} FCFA\n`;
+    });
 
     const numeroWhatsApp = "221770759080";
-    const message = `Bonjour Vos Cadeaux Personnalisés !\n\n*Client :* ${nomClient}\n*Livraison :* ${adresseClient}\n*Produit :* ${produitChoisi}\n*Texte :* ${texteClient}\n\n(Je vous envoie ma photo juste après ce message)`;
+    const message = `Bonjour Vos Cadeaux Personnalisés !\n\n*Client :* ${nomClient}\n*Livraison :* ${adresseClient}\n\n*Ma commande :*\n${detailsCommande}\n*TOTAL : ${total.toLocaleString("fr-FR")} FCFA*\n\n(Je vous envoie mes photos juste après ce message)`;
 
-    const urlWhatsApp = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(message);
+    const urlWhatsApp = "https://wa.me" + numeroWhatsApp + "?text=" + encodeURIComponent(message);
     window.open(urlWhatsApp, "_blank");
 });
 

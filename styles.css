@@ -250,6 +250,56 @@ footer {
     width: 140px;
     font-size: 0.95em;
 }
+/* Boîte du Panier */
+.panier-boite {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 320px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#liste-panier {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+}
+
+#liste-panier li {
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95em;
+}
+
+.btn-supprimer {
+    background-color: #e63946;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8em;
+}
+
+.total-panier {
+    font-size: 1.2em;
+    color: #1d3557;
+    text-align: right;
+}
+
+.bouton-whatsapp {
+    width: 100%;
+    background-color: #25D366;
+    color: white;
+    margin-top: 10px;
+}
+
+.bouton-whatsapp:hover {
+    background-color: #1ebe5d;
+}
 
 
 

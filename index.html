@@ -89,9 +89,22 @@
                 <input type="text" id="adresse" name="adresse" required placeholder="Ex: Guédiawaye, Parcelles, Plateau...">
 
 
-                <button type="submit">Commander (Livraison Sénégal)</button>
+               <button type="submit">🛒 Ajouter au panier</button>
             </form>
+
+            <!-- Boîte du Panier -->
+            <div class="panier-boite">
+                <h3>Votre Panier (<span id="compteur-panier">0</span>)</h3>
+                <ul id="liste-panier">
+                    <li>Votre panier est vide.</li>
+                </ul>
+                <p class="total-panier">Total : <strong id="total-prix">0</strong> FCFA</p>
+                <button type="button" id="btn-commander-whatsapp" class="bouton-whatsapp" style="display: none;">
+                    ✅ Valider la commande sur WhatsApp
+                </button>
+            </div>
         </div>
+
     </section>
         <section id="apropos">
         <h2>À propos de Vos Cadeaux Personnalisés</h2>
