@@ -111,7 +111,7 @@ btnWhatsApp.addEventListener("click", function () {
     const numeroWhatsApp = "221770759080";
     const message = `Bonjour Vos Cadeaux Personnalisés !\n\n*Client :* ${nomClient}\n*Livraison :* ${adresseClient}\n\n*Ma commande :*\n${detailsCommande}\n*TOTAL : ${total.toLocaleString("fr-FR")} FCFA*\n\n(Je vous envoie mes photos juste après ce message)`;
 
-    const urlWhatsApp = "https://wa.me" + numeroWhatsApp + "?text=" + encodeURIComponent(message);
+    const urlWhatsApp = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(message);
     window.open(urlWhatsApp, "_blank");
 });
 
