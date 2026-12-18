@@ -99,6 +99,7 @@ function supprimerArticle(index) {
 btnWhatsApp.addEventListener("click", function () {
     const nomClient = document.getElementById("nom").value || "Non précisé";
     const adresseClient = document.getElementById("adresse").value || "Non précisée";
+    const modePaiement = document.getElementById("paiement").value;
 
     let detailsCommande = "";
     let total = 0;
@@ -109,11 +110,12 @@ btnWhatsApp.addEventListener("click", function () {
     });
 
     const numeroWhatsApp = "221770759080";
-    const message = `Bonjour Vos Cadeaux Personnalisés !\n\n*Client :* ${nomClient}\n*Livraison :* ${adresseClient}\n\n*Ma commande :*\n${detailsCommande}\n*TOTAL : ${total.toLocaleString("fr-FR")} FCFA*\n\n(Je vous envoie mes photos juste après ce message)`;
+    const message = `Bonjour Vos Cadeaux Personnalisés !\n\n*Client :* ${nomClient}\n*Livraison :* ${adresseClient}\n*Paiement choisi :* ${modePaiement}\n\n*Ma commande :*\n${detailsCommande}\n*TOTAL : ${total.toLocaleString("fr-FR")} FCFA*\n\n(J'effectue le dépôt Wave/OM au 77 075 90 80 et je vous envoie mes photos ici)`;
 
     const urlWhatsApp = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(message);
     window.open(urlWhatsApp, "_blank");
 });
+
 
 
 

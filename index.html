@@ -82,7 +82,7 @@
 
                 <label for="photo">Ajoutez votre photo :</label>
                 <input type="file" id="photo" name="photo" accept="image/*">
-                                <label for="nom">Votre nom complet :</label>
+                        <label for="nom">Votre nom complet :</label>
                 <input type="text" id="nom" name="nom" required placeholder="Ex: Awa Ndaw">
 
                 <label for="adresse">Quartier / Ville de livraison :</label>
@@ -100,6 +100,17 @@
                 </ul>
                 <p class="total-panier">Total : <strong id="total-prix">0</strong> FCFA</p>
                 <button type="button" id="btn-commander-whatsapp" class="bouton-whatsapp" style="display: none;">
+                <p class="total-panier">Total : <strong id="total-prix">0</strong> FCFA</p>
+
+                <label for="paiement"><strong>Mode de paiement :</strong></label>
+                <select id="paiement" style="width: 100%; margin: 8px 0 12px 0;">
+                    <option value="Wave">📱 Wave (Acompte 50% ou Total avant impression)</option>
+                    <option value="Orange Money">📱 Orange Money</option>
+                    <option value="À la livraison">🚚 À la livraison (Dakar uniquement)</option>
+                </select>
+
+                <button type="button" id="btn-commander-whatsapp" class="bouton-whatsapp" style="display: none;">
+
                     ✅ Valider la commande sur WhatsApp
                 </button>
             </div>
