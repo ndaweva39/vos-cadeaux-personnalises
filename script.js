@@ -26,18 +26,18 @@ inputPhoto.addEventListener("change", function () {
 const formulaire = document.querySelector("form");
 
 formulaire.addEventListener("submit", function (event) {
-    // 1. Empêche la page de se recharger et de remonter en haut
     event.preventDefault();
 
-    // 2. Récupère le nom du produit choisi et le texte
     const produitChoisi = selectProduit.options[selectProduit.selectedIndex].text;
     const texteClient = inputTexte.value || "Aucun texte";
+    const nomClient = document.getElementById("nom").value;
+    const adresseClient = document.getElementById("adresse").value;
 
-    // 3. Prépare le message WhatsApp
-    const numeroWhatsApp = "221770759080"; // <-- Mettez votre numéro ici
-    const message = `Bonjour Vos Cadeaux Personnalisés ! Je souhaite commander :\n- Produit : ${produitChoisi}\n- Texte : ${texteClient}\n(Je vous envoie ma photo juste après ce message)`;
+    const numeroWhatsApp = "221770759080";
+    const message = `Bonjour Vos Cadeaux Personnalisés !\n\n*Client :* ${nomClient}\n*Livraison :* ${adresseClient}\n*Produit :* ${produitChoisi}\n*Texte :* ${texteClient}\n\n(Je vous envoie ma photo juste après ce message)`;
 
-    // 4. Ouvre WhatsApp avec le message prêt à envoyer
-   const urlWhatsApp = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(message);
+    const urlWhatsApp = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(message);
     window.open(urlWhatsApp, "_blank");
 });
+
+

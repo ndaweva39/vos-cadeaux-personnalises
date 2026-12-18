@@ -198,5 +198,14 @@ footer {
     width: 140px;
     
 }
+/* Section À propos */
+.texte-centre {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-size: 1.05em;
+}
+
 
 
