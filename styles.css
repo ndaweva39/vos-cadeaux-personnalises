@@ -300,6 +300,39 @@ footer {
 .bouton-whatsapp:hover {
     background-color: #1ebe5d;
 }
+/* Adaptation spéciale pour les téléphones (Responsive Design) */
+@media (max-width: 600px) {
+    header {
+        padding: 20px 10px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px 8px;
+        font-size: 0.9em;
+    }
+
+    .banniere h1 {
+        font-size: 1.6em;
+    }
+
+    .garanties {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .carte, form, .panier-boite {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .apercu-boite {
+        width: 280px;
+        height: 280px;
+    }
+}
 
 
 
