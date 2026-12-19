@@ -79,10 +79,29 @@
 
                 <label for="texte">Votre texte à imprimer :</label>
                 <input type="text" id="texte" name="texte" maxlength="25" placeholder="Ex: Joyeux anniversaire Fatou !">
+                <label for="couleur-texte">Couleur du texte :</label>
+                <select id="couleur-texte" name="couleur-texte">
+                    <option value="#e63946">Rouge</option>
+                    <option value="#1d3557">Bleu marine</option>
+                    <option value="#000000">Noir</option>
+                    <option value="#d97706">Doré</option>
+                </select>
 
+                <!-- Apparaît uniquement pour le T-shirt -->
+                <div id="bloc-taille" style="display: none;">
+                    <label for="taille">Taille du T-shirt :</label><br>
+                    <select id="taille" name="taille" style="width: 100%; margin-top: 8px;">
+                        <option value="S">Taille S</option>
+                        <option value="M" selected>Taille M</option>
+                        <option value="L">Taille L</option>
+                        <option value="XL">Taille XL</option>
+                    </select>
+                </div>
+
+                
                 <label for="photo">Ajoutez votre photo :</label>
                 <input type="file" id="photo" name="photo" accept="image/*">
-                        <label for="nom">Votre nom complet :</label>
+                <label for="nom">Votre nom complet :</label>
                 <input type="text" id="nom" name="nom" required placeholder="Ex: Awa Ndaw">
 
                 <label for="adresse">Quartier / Ville de livraison :</label>

@@ -21,16 +21,31 @@ selectProduit.addEventListener("change", function () {
     } else if (selectProduit.value.includes("portecle")) {
         apercuBoite.classList.add("style-portecle");
     }
+
+    // Afficher le choix de taille uniquement si c'est un T-shirt
+    if (selectProduit.value.includes("tshirt")) {
+        blocTaille.style.display = "block";
+    } else {
+        blocTaille.style.display = "none";
+    }
+
 });
 // Afficher le texte en direct quand le client écrit
 inputTexte.addEventListener("input", function () {
     apercuTexte.textContent = inputTexte.value || "Votre texte ici";
 });
+const selectCouleur = document.getElementById("couleur-texte");
+const blocTaille = document.getElementById("bloc-taille");
 
+// 3. Changer la couleur du texte en direct
+selectCouleur.addEventListener("change", function () {
+    apercuTexte.style.color = selectCouleur.value;
+});
+
+// Afficher la photo choisie par le client en direct
 const inputPhoto = document.getElementById("photo");
 const apercuPhoto = document.getElementById("apercu-photo");
 
-// Afficher la photo choisie par le client en direct
 inputPhoto.addEventListener("change", function () {
     const fichier = inputPhoto.files[0];
     if (fichier) {
@@ -54,9 +69,16 @@ formulaire.addEventListener("submit", function (event) {
     const nomProduit = optionChoisie.text.split(" - ")[0];
     const prix = parseInt(optionChoisie.text.split(" - ")[1].replace(/\D/g, ""));
     const texteClient = inputTexte.value || "Sans texte";
+    const nomCouleur = selectCouleur.options[selectCouleur.selectedIndex].text;
+    let detailsOption = `Couleur: ${nomCouleur}`;
 
-    panier.push({ nom: nomProduit, prix: prix, texte: texteClient });
-    afficherPanier();
+    if (selectProduit.value.includes("tshirt")) {
+        const tailleChoisie = document.getElementById("taille").value;
+        detailsOption += `, Taille: ${tailleChoisie}`;
+    }
+
+    panier.push({ nom: nomProduit, prix: prix, texte: `${texteClient} (${detailsOption})` });
+
 
     // Réinitialise uniquement le texte pour le prochain cadeau
     inputTexte.value = "";
