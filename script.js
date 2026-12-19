@@ -35,6 +35,14 @@ selectProduit.addEventListener("change", function () {
     } else {
         blocTasse.style.display = "none";
     }
+     // Afficher le choix de forme uniquement si c'est un Porte-clé
+    if (selectProduit.value.includes("portecle")) {
+        blocPortecle.style.display = "block";
+    } else {
+        blocPortecle.style.display = "none";
+        apercuBoite.classList.remove("forme-rectangle", "forme-coeur");
+    }
+
 
 
 });
@@ -50,8 +58,19 @@ const selectTasse = document.getElementById("type-tasse");
 
 // 3. Changer la couleur du texte en direct
 selectCouleur.addEventListener("change", function () {
+    
     apercuTexte.style.color = selectCouleur.value;
 });
+// Changer la forme de la photo sur le porte-clé en direct
+selectFormePortecle.addEventListener("change", function () {
+    apercuBoite.classList.remove("forme-rectangle", "forme-coeur");
+    if (selectFormePortecle.value === "Rectangle") {
+        apercuBoite.classList.add("forme-rectangle");
+    } else if (selectFormePortecle.value === "Cœur") {
+        apercuBoite.classList.add("forme-coeur");
+    }
+});
+
 
 // Afficher la photo choisie par le client en direct
 const inputPhoto = document.getElementById("photo");
@@ -88,6 +107,10 @@ formulaire.addEventListener("submit", function (event) {
         const tailleChoisie = document.getElementById("taille").value;
         detailsOption += `, Taille: ${tailleChoisie}`;
     }
+    if (selectProduit.value.includes("portecle")) {
+        detailsOption += `, Forme: ${selectFormePortecle.value}`;
+    }
+
 
     if (selectProduit.value.includes("mug")) {
         const supplement = parseInt(selectTasse.value);

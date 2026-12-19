@@ -333,6 +333,17 @@ footer {
         height: 280px;
     }
 }
+/* Variantes de forme pour la photo du porte-clé */
+.apercu-boite.style-portecle.forme-rectangle #apercu-photo {
+    border-radius: 6px;
+    width: 85px;
+    height: 100px;
+}
+
+.apercu-boite.style-portecle.forme-coeur #apercu-photo {
+    border-radius: 0;
+    clip-path: path("M 47.5 85 C 47.5 85 5 55 5 28 C 5 12 18 3 30 3 C 39 3 45 9 47.5 16 C 50 9 56 3 65 3 C 77 3 90 12 90 28 C 90 55 47.5 85 47.5 85 Z");
+}
 
 
 
