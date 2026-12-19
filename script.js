@@ -54,6 +54,9 @@ const selectCouleur = document.getElementById("couleur-texte");
 const blocTaille = document.getElementById("bloc-taille");
 const blocTasse = document.getElementById("bloc-tasse");
 const selectTasse = document.getElementById("type-tasse");
+const blocPortecle = document.getElementById("bloc-portecle");
+const selectFormePortecle = document.getElementById("forme-portecle");
+
 
 
 // 3. Changer la couleur du texte en direct
@@ -61,6 +64,7 @@ selectCouleur.addEventListener("change", function () {
     
     apercuTexte.style.color = selectCouleur.value;
 });
+
 // Changer la forme de la photo sur le porte-clé en direct
 selectFormePortecle.addEventListener("change", function () {
     apercuBoite.classList.remove("forme-rectangle", "forme-coeur");
@@ -107,10 +111,7 @@ formulaire.addEventListener("submit", function (event) {
         const tailleChoisie = document.getElementById("taille").value;
         detailsOption += `, Taille: ${tailleChoisie}`;
     }
-    if (selectProduit.value.includes("portecle")) {
-        detailsOption += `, Forme: ${selectFormePortecle.value}`;
-    }
-
+    
 
     if (selectProduit.value.includes("mug")) {
         const supplement = parseInt(selectTasse.value);
@@ -118,6 +119,12 @@ formulaire.addEventListener("submit", function (event) {
         const nomTasse = supplement > 0 ? "Mug Magique" : "Mug Simple";
         detailsOption += `, ${nomTasse}`;
     }
+
+
+    if (selectProduit.value.includes("portecle")) {
+        detailsOption += `, Forme: ${selectFormePortecle.value}`;
+    }
+
 
     panier.push({ nom: nomProduit, prix: prixFinal, texte: `${texteClient} (${detailsOption})` });
 
