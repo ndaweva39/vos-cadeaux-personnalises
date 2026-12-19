@@ -29,6 +29,14 @@ selectProduit.addEventListener("change", function () {
         blocTaille.style.display = "none";
     }
 
+    // Afficher le choix de tasse uniquement si c'est un Mug
+    if (selectProduit.value.includes("mug")) {
+        blocTasse.style.display = "block";
+    } else {
+        blocTasse.style.display = "none";
+    }
+
+
 });
 // Afficher le texte en direct quand le client écrit
 inputTexte.addEventListener("input", function () {
@@ -36,6 +44,9 @@ inputTexte.addEventListener("input", function () {
 });
 const selectCouleur = document.getElementById("couleur-texte");
 const blocTaille = document.getElementById("bloc-taille");
+const blocTasse = document.getElementById("bloc-tasse");
+const selectTasse = document.getElementById("type-tasse");
+
 
 // 3. Changer la couleur du texte en direct
 selectCouleur.addEventListener("change", function () {
@@ -70,6 +81,7 @@ formulaire.addEventListener("submit", function (event) {
     const prix = parseInt(optionChoisie.text.split(" - ")[1].replace(/\D/g, ""));
     const texteClient = inputTexte.value || "Sans texte";
     const nomCouleur = selectCouleur.options[selectCouleur.selectedIndex].text;
+    let prixFinal = prix;
     let detailsOption = `Couleur: ${nomCouleur}`;
 
     if (selectProduit.value.includes("tshirt")) {
@@ -77,7 +89,14 @@ formulaire.addEventListener("submit", function (event) {
         detailsOption += `, Taille: ${tailleChoisie}`;
     }
 
-    panier.push({ nom: nomProduit, prix: prix, texte: `${texteClient} (${detailsOption})` });
+    if (selectProduit.value.includes("mug")) {
+        const supplement = parseInt(selectTasse.value);
+        prixFinal += supplement;
+        const nomTasse = supplement > 0 ? "Mug Magique" : "Mug Simple";
+        detailsOption += `, ${nomTasse}`;
+    }
+
+    panier.push({ nom: nomProduit, prix: prixFinal, texte: `${texteClient} (${detailsOption})` });
 
 
     // Réinitialise uniquement le texte pour le prochain cadeau
