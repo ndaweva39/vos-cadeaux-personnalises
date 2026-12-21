@@ -59,181 +59,149 @@
         </div>
     </section>
 
-     <section id="personnaliser">
-        <h2>Créez votre cadeau maintenant</h2>
-        
-        <div class="zone-creation">
-            <!-- Aperçu visuel en direct -->
-            <div class="apercu-boite">
-                <img id="apercu-image" src="images/mug.jpg" alt="Aperçu du cadeau">
-                <img id="apercu-photo" src="" alt="" style="display: none;">
-                <span id="apercu-texte">Votre texte ici</span>
-            </div>
-
-            <!-- Formulaire -->
-            <form>
-                <label for="produit">Choisissez un produit :</label>
-                <select id="produit" name="produit">
-                    <option value="images/mug.jpg">Mug Personnalisé - 3 500 FCFA</option>
-                    <option value="images/tshirt.jpg">T-shirt Personnalisé - 6 000 FCFA</option>
-                    <option value="images/portecle.jpg">Porte-clé Personnalisé - 2 000 FCFA</option>
-                </select>
-
-                <label for="texte">Votre texte à imprimer :</label>
-                <input type="text" id="texte" name="texte" maxlength="25" placeholder="Ex: Joyeux anniversaire Fatou !">
-                <label for="couleur-texte">Couleur du texte :</label>
-                <select id="couleur-texte" name="couleur-texte">
-                    <option value="#e63946">Rouge</option>
-                    <option value="#1d3557">Bleu marine</option>
-                    <option value="#000000">Noir</option>
-                    <option value="#d97706">Doré</option>
-                </select>
-
-                <!-- Apparaît uniquement pour le T-shirt -->
-                <div id="bloc-taille" style="display: none;">
-                    <label for="taille">Taille du T-shirt :</label><br>
-                    <select id="taille" name="taille" style="width: 100%; margin-top: 8px;">
-                        <option value="S">Taille S</option>
-                        <option value="M" selected>Taille M</option>
-                        <option value="L">Taille L</option>
-                        <option value="XL">Taille XL</option>
-                    </select>
-                </div>
-                <!-- Apparaît uniquement pour le Mug -->
-                <div id="bloc-tasse" style="display: block;">
-                    <label for="type-tasse">Type de mug :</label><br>
-                    <select id="type-tasse" name="type-tasse" style="width: 100%; margin-top: 8px;">
-                        <option value="0" selected>Mug Simple Blanc (3 500 FCFA)</option>
-                        <option value="1000">Mug Magique Noir (+1 000 FCFA = 4 500 FCFA)</option>
-                    </select>
-                </div>
-                <!-- Apparaît uniquement pour le Porte-clé -->
-                <div id="bloc-portecle" style="display: none;">
-                    <label for="forme-portecle">Forme du porte-clé :</label><br>
-                    <select id="forme-portecle" name="forme-portecle" style="width: 100%; margin-top: 8px;">
-                        <option value="Rond" selected>Forme Ronde (2 000 FCFA)</option>
-                        <option value="Cœur">Forme Cœur (2 000 FCFA)</option>
-                        <option value="Rectangle">Forme Rectangle (2 000 FCFA)</option>
-                    </select>
-                </div>
-
-
-
-                
-                <label for="photo">Ajoutez votre photo :</label>
-                <input type="file" id="photo" name="photo" accept="image/*">
-                <label for="nom">Votre nom complet :</label>
-                <input type="text" id="nom" name="nom" required placeholder="Ex: Awa Ndaw">
-
-                <label for="adresse">Quartier / Ville de livraison :</label>
-                <input type="text" id="adresse" name="adresse" required placeholder="Ex: Guédiawaye, Parcelles, Plateau...">
-
-
-               <button type="submit">🛒 Ajouter au panier</button>
-            </form>
-
-            <!-- Boîte du Panier -->
-            <div class="panier-boite">
-                <h3>Votre Panier (<span id="compteur-panier">0</span>)</h3>
-                <ul id="liste-panier">
-                    <li>Votre panier est vide.</li>
-                </ul>
-                <p class="total-panier">Total : <strong id="total-prix">0</strong> FCFA</p>
-                <button type="button" id="btn-commander-whatsapp" class="bouton-whatsapp" style="display: none;">
-                <p class="total-panier">Total : <strong id="total-prix">0</strong> FCFA</p>
-
-                <label for="paiement"><strong>Mode de paiement :</strong></label>
-                <select id="paiement" style="width: 100%; margin: 8px 0 12px 0;">
-                    <option value="Wave">📱 Wave (Acompte 50% ou Total avant impression)</option>
-                    <option value="Orange Money">📱 Orange Money</option>
-                    <option value="À la livraison">🚚 À la livraison (Dakar uniquement)</option>
-                </select>
-
-                <button type="button" id="btn-commander-whatsapp" class="bouton-whatsapp" style="display: none;">
-
-                    ✅ Valider la commande sur WhatsApp
-                </button>
-            </div>
-        </div>
-
-    </section>
-        <!-- Section Comment ça marche -->
-    <section id="etapes">
-        <h2>Comment commander en 3 étapes ?</h2>
-        <div class="grille-produits">
-            <article class="carte">
-                <h3>1. Personnalisez</h3>
-                <p>Choisissez votre cadeau, écrivez votre message et testez l'aperçu en direct.</p>
-            </article>
-
-            <article class="carte">
-                <h3>2. Validez sur WhatsApp</h3>
-                <p>Envoyez votre panier en un clic et réglez facilement par Wave ou Orange Money.</p>
-            </article>
-
-            <article class="carte">
-                <h3>3. Recevez votre cadeau</h3>
-                <p>Impression rapide à Guédiawaye et livraison à domicile à Dakar ou en région.</p>
-            </article>
-        </div>
-    </section>
-
-    <!-- Section Galerie Nos Réalisations -->
+    
+         <!-- 1. CATALOGUE DES MODÈLES -->
     <section id="realisations">
-        <h2>Nos Réalisations Récentes</h2>
-        <p class="texte-centre" style="margin-bottom: 20px;">
-            Découvrez quelques cadeaux personnalisés créés avec amour pour nos clients au Sénégal.
+        <h2>Choisissez votre cadeau à personnaliser</h2>
+        <p class="texte-centre" style="margin-bottom: 15px;">
+            Cliquez sur un modèle pour ouvrir sa fiche et ajouter votre texte ou votre photo.
         </p>
+
+        <!-- Filtres rapides -->
+        <div class="filtres-galerie" style="text-align: center; margin-bottom: 25px;">
+            <button type="button" class="btn-filtre actif" onclick="filtrerModeles('tous', this)">Tout voir</button>
+            <button type="button" class="btn-filtre" onclick="filtrerModeles('mug', this)">Mugs</button>
+            <button type="button" class="btn-filtre" onclick="filtrerModeles('tshirt', this)">T-shirts</button>
+            <button type="button" class="btn-filtre" onclick="filtrerModeles('portecle', this)">Porte-clés</button>
+        </div>
+
         <div class="grille-produits">
-            <article class="carte">
-                <img src="images/mug.jpg" alt="Réalisation Mug Anniversaire">
-                <p><strong>Mug Anniversaire</strong><br><small>Livré à Guédiawaye</small></p>
+            <!-- Mugs -->
+            <article class="carte item-modele" data-categorie="mug">
+                <img src="images/mug.jpg" alt="Mug Simple Photo">
+                <h3>Mug Simple Photo</h3>
+                <p><strong>3 500 FCFA</strong></p>
+                <button type="button" onclick="ouvrirFicheProduit('mug-simple')">Personnaliser ce modèle</button>
             </article>
 
-            <article class="carte">
-                <img src="images/tshirt.jpg" alt="Réalisation T-shirt Couple">
-                <p><strong>T-shirt Personnalisé</strong><br><small>Livré aux Parcelles Assainies</small></p>
+            <article class="carte item-modele" data-categorie="mug">
+                <img src="images/mug-magique.jpg" alt="Tasse Magique">
+                <h3>Tasse Magique</h3>
+                <p><strong>5 000 FCFA</strong></p>
+                <button type="button" onclick="ouvrirFicheProduit('mug-magique')">Personnaliser ce modèle</button>
             </article>
 
-            <article class="carte">
-                <img src="images/portecle.jpg" alt="Réalisation Porte-clé Photo">
-                <p><strong>Porte-clé Cœur Photo</strong><br><small>Livré à Dakar Plateau</small></p>
-            </article>
-             
-            <!-- Ligne 1 (Vos 3 premières images) -->
-            <article class="carte">
-                <img src="images/mug.jpg" alt="Réalisation Mug Anniversaire">
-                <p><strong>Mug Anniversaire</strong><br><small>Livré à Guédiawaye</small></p>
+            <!-- T-shirt -->
+            <article class="carte item-modele" data-categorie="tshirt">
+                <img src="images/tshirt.jpg" alt="T-shirt Personnalisé">
+                <h3>T-shirt Personnalisé</h3>
+                <p><strong>6 000 FCFA</strong></p>
+                <button type="button" onclick="ouvrirFicheProduit('tshirt')">Personnaliser ce modèle</button>
             </article>
 
-            <article class="carte">
-                <img src="images/tshirt.jpg" alt="Réalisation T-shirt Couple">
-                <p><strong>T-shirt Personnalisé</strong><br><small>Livré aux Parcelles Assainies</small></p>
+            <!-- Porte-clés -->
+            <article class="carte item-modele" data-categorie="portecle">
+                <img src="images/portecle-coeur.jpg" alt="Porte-clé Cœur">
+                <h3>Porte-clé Cœur</h3>
+                <p><strong>2 000 FCFA</strong></p>
+                <button type="button" onclick="ouvrirFicheProduit('portecle-coeur')">Personnaliser ce modèle</button>
             </article>
 
-            <article class="carte">
-                <img src="images/portecle.jpg" alt="Réalisation Porte-clé Photo">
-                <p><strong>Porte-clé Cœur Photo</strong><br><small>Livré à Dakar Plateau</small></p>
+            <article class="carte item-modele" data-categorie="portecle">
+                <img src="images/portecle-rond.jpg" alt="Porte-clé Rond">
+                <h3>Porte-clé Rond</h3>
+                <p><strong>2 000 FCFA</strong></p>
+                <button type="button" onclick="ouvrirFicheProduit('portecle-rond')">Personnaliser ce modèle</button>
             </article>
 
-            <!-- Ligne 2 (Vos 3 nouvelles images ajoutées) -->
-            <article class="carte">
-                <img src="images/realisation-mug2.jpg" alt="Réalisation Mug Magique">
-                <p><strong>Mug Magique Révélation</strong><br><small>Livré à Pikine</small></p>
-            </article>
-
-            <article class="carte">
-                <img src="images/realisation-tshirt2.jpg" alt="Réalisation T-shirt Événement">
-                <p><strong>T-shirt Baptême / Famille</strong><br><small>Livré à Keur Massar</small></p>
-            </article>
-
-            <article class="carte">
-                <img src="images/realisation-coffret.jpg" alt="Réalisation Coffret Cadeau">
-                <p><strong>Coffret Mug + Porte-clé</strong><br><small>Livré aux Almadies</small></p>
+            <article class="carte item-modele" data-categorie="portecle">
+                <img src="images/portecle-rectangle.jpg" alt="Porte-clé Rectangle">
+                <h3>Porte-clé Rectangle</h3>
+                <p><strong>2 000 FCFA</strong></p>
+                <button type="button" onclick="ouvrirFicheProduit('portecle-rectangle')">Personnaliser ce modèle</button>
             </article>
         </div>
     </section>
 
+    <!-- 2. FICHE PRODUIT & PERSONNALISATION (Style YourSurprise simplifié Sénégal) -->
+    <section id="personnaliser" class="fiche-produit-conteneur">
+        <div class="fiche-produit-grille">
+            
+            <!-- Colonne Gauche : Miniatures + Grande Photo -->
+            <div class="fiche-galerie">
+                <div class="fiche-miniatures" id="fiche-miniatures">
+                    <!-- Les miniatures sont remplies automatiquement en JavaScript -->
+                </div>
+                <div class="fiche-image-principale">
+                    <img id="fiche-img-grande" src="images/mug.jpg" alt="Aperçu du produit">
+                    <!-- Aperçu de la photo importée par le client -->
+                    <img id="apercu-photo-client" src="" alt="Votre photo" style="display: none;">
+                    <div id="apercu-texte-overlay" class="apercu-texte-badge">Votre texte ici</div>
+                </div>
+
+            </div>
+
+            <!-- Colonne Droite : Infos, Options et Commande Sénégal -->
+            <div class="fiche-details">
+                <span class="badge-stock">✅ En stock - Impression rapide à Guédiawaye</span>
+                <h2 id="fiche-titre" style="text-align: left; margin: 10px 0 5px;">Mug Simple Photo</h2>
+                <p id="fiche-description" style="color: #555; margin-bottom: 10px;">
+                    Tasse en céramique blanche haute qualité avec impression durable de votre photo et message.
+                </p>
+                <p class="fiche-prix"><span id="fiche-prix-valeur">3 500</span> FCFA</p>
+
+                <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+
+                <!-- Formulaire simple de personnalisation -->
+                <form id="form-commande-senegal" onsubmit="envoyerCommandeWhatsApp(event)">
+                    <!-- Option spécifique (ex: Taille T-shirt) affiché seulement si nécessaire -->
+                    <div id="bloc-option-taille" style="display: none; margin-bottom: 12px;">
+                        <label for="taille-tshirt"><strong>Taille du T-shirt :</strong></label>
+                        <select id="taille-tshirt" class="champ-fiche">
+                            <option value="S">S</option>
+                            <option value="M" selected>M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 12px;">
+                        <label for="texte-perso"><strong>1. Votre texte / prénom à imprimer :</strong></label>
+                        <input type="text" id="texte-perso" class="champ-fiche" placeholder="Ex: Joyeux Anniversaire Fatou !" oninput="mettreAJourApercuTexte()">
+                    </div>
+
+                    <div style="margin-bottom: 12px;">
+                        <label for="upload-photo"><strong>2. Importer votre photo (optionnel) :</strong></label>
+                        <input type="file" id="upload-photo" class="champ-fiche" accept="image/*" onchange="previsualiserPhotoClient(event)">
+                        <small style="color: #666; display: block; margin-top: 4px;">
+                             Aperçu immédiat sur le produit (vous l'enverrez aussi dans la discussion WhatsApp).
+                        </small>
+                    </div>
+
+                    <div style="margin-bottom: 12px;">
+                        <label for="zone-livraison"><strong>3. Zone de livraison (Sénégal) :</strong></label>
+                        <select id="zone-livraison" class="champ-fiche" onchange="calculerTotal()">
+                            <option value="0">Retrait sur place à Guédiawaye (0 FCFA)</option>
+                            <option value="1500" selected>Banlieue : Guédiawaye / Pikine / Parcelles (1 500 FCFA)</option>
+                            <option value="2500">Dakar Centre / Almadies / Ouakam (2 500 FCFA)</option>
+                            <option value="3500">Régions (Thiès, Mbour, Saint-Louis, etc. - 3 500 FCFA)</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <label for="nom-client"><strong>4. Votre prénom et quartier :</strong></label>
+                        <input type="text" id="nom-client" class="champ-fiche" placeholder="Ex: Moussa - Golf Sud" required>
+                    </div>
+
+                    <div class="resume-total">
+                        Total à payer (Wave / Orange Money / Espèces) : <strong><span id="total-general">5 000</span> FCFA</strong>
+                    </div>
+
+                    <button type="submit" class="btn-commander-wa">
+                        📲 Commander ce cadeau sur WhatsApp
+                    </button>
+                </form>
+            </div>
         </div>
     </section>
 

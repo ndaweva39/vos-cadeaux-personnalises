@@ -1,191 +1,170 @@
-const selectProduit = document.getElementById("produit");
-const inputTexte = document.getElementById("texte");
-const apercuImage = document.getElementById("apercu-image");
-const apercuTexte = document.getElementById("apercu-texte");
-
-const apercuBoite = document.querySelector(".apercu-boite");
-apercuBoite.classList.add("style-mug"); // Style par défaut au démarrage
-
-// Changer l'image ET le placement selon le produit choisi
-selectProduit.addEventListener("change", function () {
-    apercuImage.src = selectProduit.value;
-
-    // On retire les anciens styles
-    apercuBoite.classList.remove("style-mug", "style-tshirt", "style-portecle");
-
-    // On applique le style adapté au produit choisi
-    if (selectProduit.value.includes("mug")) {
-        apercuBoite.classList.add("style-mug");
-    } else if (selectProduit.value.includes("tshirt")) {
-        apercuBoite.classList.add("style-tshirt");
-    } else if (selectProduit.value.includes("portecle")) {
-        apercuBoite.classList.add("style-portecle");
+// Catalogue de vos produits (modifiez les chemins d'images selon votre dossier images/)
+const catalogueProduits = {
+    'mug-simple': {
+        titre: 'Mug Simple Photo',
+        prix: 3500,
+        description: 'Tasse blanche classique personnalisée avec votre photo et votre message.',
+        images: ['images/mug.jpg', 'images/mug.jpg']
+    },
+    'mug-magique': {
+        titre: 'Tasse Magique Révélation',
+        prix: 5000,
+        description: 'Noire à froid, elle révèle votre photo surprise dès que vous versez une boisson chaude !',
+        images: ['images/mug-magique.jpg', 'images/mug.jpg']
+    },
+    'tshirt': {
+        titre: 'T-shirt Personnalisé (100% Coton)',
+        prix: 6000,
+        description: 'T-shirt confortable avec impression haute tenue pour anniversaire, couple ou événement.',
+        images: ['images/tshirt.jpg', 'images/tshirt.jpg'],
+        afficherTaille: true
+    },
+    'portecle-coeur': {
+        titre: 'Porte-clé Cœur Personnalisé',
+        prix: 2000,
+        description: 'Porte-clé en forme de cœur avec impression recto/verso brillante. Cadeau idéal pour couple.',
+        images: ['images/portecle-coeur.jpg', 'images/portecle.jpg']
+    },
+    'portecle-rond': {
+        titre: 'Porte-clé Rond Personnalisé',
+        prix: 2000,
+        description: 'Porte-clé rond élégant et résistant avec votre photo ou prénom.',
+        images: ['images/portecle-rond.jpg', 'images/portecle.jpg']
+    },
+    'portecle-rectangle': {
+        titre: 'Porte-clé Rectangle Personnalisé',
+        prix: 2000,
+        description: 'Format rectangulaire parfait pour les photos portraits, logos ou souvenirs.',
+        images: ['images/portecle-rectangle.jpg', 'images/portecle.jpg']
     }
+};
 
-    // Afficher le choix de taille uniquement si c'est un T-shirt
-    if (selectProduit.value.includes("tshirt")) {
-        blocTaille.style.display = "block";
-    } else {
-        blocTaille.style.display = "none";
-    }
+let produitActuel = catalogueProduits['mug-simple'];
 
-    // Afficher le choix de tasse uniquement si c'est un Mug
-    if (selectProduit.value.includes("mug")) {
-        blocTasse.style.display = "block";
-    } else {
-        blocTasse.style.display = "none";
-    }
-     // Afficher le choix de forme uniquement si c'est un Porte-clé
-    if (selectProduit.value.includes("portecle")) {
-        blocPortecle.style.display = "block";
-    } else {
-        blocPortecle.style.display = "none";
-        apercuBoite.classList.remove("forme-rectangle", "forme-coeur");
-    }
+// Filtrer les cartes dans la galerie du haut
+function filtrerModeles(categorie, boutonClique) {
+    document.querySelectorAll('.btn-filtre').forEach(btn => btn.classList.remove('actif'));
+    if (boutonClique) boutonClique.classList.add('actif');
 
+    document.querySelectorAll('.item-modele').forEach(carte => {
+        if (categorie === 'tous' || carte.getAttribute('data-categorie') === categorie) {
+            carte.style.display = 'block';
+        } else {
+            carte.style.display = 'none';
+        }
+    });
+}
 
+// Charger le produit choisi dans la fiche détaillée et scroller dessus
+function ouvrirFicheProduit(idProduit) {
+    const prod = catalogueProduits[idProduit];
+    if (!prod) return;
 
-});
-// Afficher le texte en direct quand le client écrit
-inputTexte.addEventListener("input", function () {
-    apercuTexte.textContent = inputTexte.value || "Votre texte ici";
-});
-const selectCouleur = document.getElementById("couleur-texte");
-const blocTaille = document.getElementById("bloc-taille");
-const blocTasse = document.getElementById("bloc-tasse");
-const selectTasse = document.getElementById("type-tasse");
-const blocPortecle = document.getElementById("bloc-portecle");
-const selectFormePortecle = document.getElementById("forme-portecle");
+    produitActuel = prod;
 
+    // Mettre à jour les textes et le prix
+    document.getElementById('fiche-titre').textContent = prod.titre;
+    document.getElementById('fiche-description').textContent = prod.description;
+    document.getElementById('fiche-prix-valeur').textContent = prod.prix.toLocaleString('fr-FR');
 
+    // Afficher ou masquer le choix de taille (uniquement pour T-shirt)
+    document.getElementById('bloc-option-taille').style.display = prod.afficherTaille ? 'block' : 'none';
 
-// 3. Changer la couleur du texte en direct
-selectCouleur.addEventListener("change", function () {
-    
-    apercuTexte.style.color = selectCouleur.value;
-});
+    // Charger la grande image et les miniatures à gauche
+    const grandeImg = document.getElementById('fiche-img-grande');
+    grandeImg.src = prod.images[0];
 
-// Changer la forme de la photo sur le porte-clé en direct
-selectFormePortecle.addEventListener("change", function () {
-    apercuBoite.classList.remove("forme-rectangle", "forme-coeur");
-    if (selectFormePortecle.value === "Rectangle") {
-        apercuBoite.classList.add("forme-rectangle");
-    } else if (selectFormePortecle.value === "Cœur") {
-        apercuBoite.classList.add("forme-coeur");
-    }
-});
+    const conteneurMiniatures = document.getElementById('fiche-miniatures');
+    conteneurMiniatures.innerHTML = '';
 
+    prod.images.forEach((cheminImg, index) => {
+        const mini = document.createElement('img');
+        mini.src = cheminImg;
+        if (index === 0) mini.classList.add('active');
+        mini.onclick = function() {
+            grandeImg.src = cheminImg;
+            document.querySelectorAll('#fiche-miniatures img').forEach(i => i.classList.remove('active'));
+            mini.classList.add('active');
+        };
+        conteneurMiniatures.appendChild(mini);
+    });
 
-// Afficher la photo choisie par le client en direct
-const inputPhoto = document.getElementById("photo");
-const apercuPhoto = document.getElementById("apercu-photo");
+    calculerTotal();
 
-inputPhoto.addEventListener("change", function () {
-    const fichier = inputPhoto.files[0];
-    if (fichier) {
-        apercuPhoto.src = URL.createObjectURL(fichier);
-        apercuPhoto.style.display = "block";
-    }
-});
-const formulaire = document.querySelector("form");
-const listePanier = document.getElementById("liste-panier");
-const compteurPanier = document.getElementById("compteur-panier");
-const totalPrixEl = document.getElementById("total-prix");
-const btnWhatsApp = document.getElementById("btn-commander-whatsapp");
+    // Descendre doucement vers la fiche produit
+    document.getElementById('personnaliser').scrollIntoView({ behavior: 'smooth' });
+}
 
-let panier = [];
+// Mettre à jour le texte en direct sur la photo
+function mettreAJourApercuTexte() {
+    const texte = document.getElementById('texte-perso').value.trim();
+    document.getElementById('apercu-texte-overlay').textContent = texte || 'Votre texte ici';
+}
 
-// 1. Ajouter un cadeau au panier
-formulaire.addEventListener("submit", function (event) {
+// Calculer le prix du produit + frais de livraison Sénégal
+function calculerTotal() {
+    const fraisLivraison = parseInt(document.getElementById('zone-livraison').value) || 0;
+    const total = produitActuel.prix + fraisLivraison;
+    document.getElementById('total-general').textContent = total.toLocaleString('fr-FR');
+}
+
+// Envoyer la commande complète sur WhatsApp
+function envoyerCommandeWhatsApp(event) {
     event.preventDefault();
 
-    const optionChoisie = selectProduit.options[selectProduit.selectedIndex];
-    const nomProduit = optionChoisie.text.split(" - ")[0];
-    const prix = parseInt(optionChoisie.text.split(" - ")[1].replace(/\D/g, ""));
-    const texteClient = inputTexte.value || "Sans texte";
-    const nomCouleur = selectCouleur.options[selectCouleur.selectedIndex].text;
-    let prixFinal = prix;
-    let detailsOption = `Couleur: ${nomCouleur}`;
+    const numeroWhatsApp = "221770759080"; // <-- REMPLACEZ PAR VOTRE NUMÉRO
+    const texte = document.getElementById('texte-perso').value.trim() || "Aucun texte";
+    const photo = clientAAjoutePhoto 
+        ? "Oui (j'envoie la photo sélectionnée juste ci-dessous)" 
+        : "Non, uniquement le texte";
 
-    if (selectProduit.value.includes("tshirt")) {
-        const tailleChoisie = document.getElementById("taille").value;
-        detailsOption += `, Taille: ${tailleChoisie}`;
-    }
-    
+    const selectZone = document.getElementById('zone-livraison');
+    const zoneTexte = selectZone.options[selectZone.selectedIndex].text;
+    const client = document.getElementById('nom-client').value.trim();
+    const total = document.getElementById('total-general').textContent;
 
-    if (selectProduit.value.includes("mug")) {
-        const supplement = parseInt(selectTasse.value);
-        prixFinal += supplement;
-        const nomTasse = supplement > 0 ? "Mug Magique" : "Mug Simple";
-        detailsOption += `, ${nomTasse}`;
+    let detailsTaille = "";
+    if (produitActuel.afficherTaille) {
+        detailsTaille = `\n• *Taille :* ${document.getElementById('taille-tshirt').value}`;
     }
 
+    const message = `Bonjour ! Je souhaite commander un cadeau personnalisé :\n\n` +
+        `• *Modèle :* ${produitActuel.titre}${detailsTaille}\n` +
+        `• *Texte à imprimer :* ${texte}\n` +
+        `• *Photo :* ${photo}\n` +
+        `• *Livraison :* ${zoneTexte}\n` +
+        `• *Client :* ${client}\n` +
+        `• *Total estimé :* ${total} FCFA`;
 
-    if (selectProduit.value.includes("portecle")) {
-        detailsOption += `, Forme: ${selectFormePortecle.value}`;
-    }
+    const url = `https://wa.me{numeroWhatsApp}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+}
 
-
-    panier.push({ nom: nomProduit, prix: prixFinal, texte: `${texteClient} (${detailsOption})` });
-
-
-    // Réinitialise uniquement le texte pour le prochain cadeau
-    inputTexte.value = "";
-    apercuTexte.textContent = "Votre texte ici";
+// Initialiser la première fiche au chargement de la page
+window.addEventListener('DOMContentLoaded', () => {
+    ouvrirFicheProduit('mug-simple');
 });
+let clientAAjoutePhoto = false;
 
-// 2. Afficher le contenu du panier et calculer le total
-function afficherPanier() {
-    listePanier.innerHTML = "";
-    let total = 0;
+// Afficher la photo importée par le client en direct sur le produit
+function previsualiserPhotoClient(event) {
+    const fichier = event.target.files[0];
+    const imgApercu = document.getElementById('apercu-photo-client');
 
-    panier.forEach((article, index) => {
-        total += article.prix;
-        const li = document.createElement("li");
-        li.innerHTML = `
-            <span><strong>${article.nom}</strong><br><small>"${article.texte}" - ${article.prix} FCFA</small></span>
-            <button type="button" class="btn-supprimer" onclick="supprimerArticle(${index})">X</button>
-        `;
-        listePanier.appendChild(li);
-    });
-
-    if (panier.length === 0) {
-        listePanier.innerHTML = "<li>Votre panier est vide.</li>";
-        btnWhatsApp.style.display = "none";
+    if (fichier) {
+        const lecteur = new FileReader();
+        lecteur.onload = function(e) {
+            imgApercu.src = e.target.result;
+            imgApercu.style.display = 'block';
+            clientAAjoutePhoto = true;
+        };
+        lecteur.readAsDataURL(fichier);
     } else {
-        btnWhatsApp.style.display = "block";
+        imgApercu.style.display = 'none';
+        clientAAjoutePhoto = false;
     }
-
-    compteurPanier.textContent = panier.length;
-    totalPrixEl.textContent = total.toLocaleString("fr-FR");
 }
 
-// 3. Supprimer un article du panier
-function supprimerArticle(index) {
-    panier.splice(index, 1);
-    afficherPanier();
-}
-
-// 4. Envoyer tout le panier sur WhatsApp
-btnWhatsApp.addEventListener("click", function () {
-    const nomClient = document.getElementById("nom").value || "Non précisé";
-    const adresseClient = document.getElementById("adresse").value || "Non précisée";
-    const modePaiement = document.getElementById("paiement").value;
-
-    let detailsCommande = "";
-    let total = 0;
-
-    panier.forEach((art, i) => {
-        total += art.prix;
-        detailsCommande += `${i + 1}. ${art.nom} ("${art.texte}") : ${art.prix} FCFA\n`;
-    });
-
-    const numeroWhatsApp = "221770759080";
-    const message = `Bonjour Vos Cadeaux Personnalisés !\n\n*Client :* ${nomClient}\n*Livraison :* ${adresseClient}\n*Paiement choisi :* ${modePaiement}\n\n*Ma commande :*\n${detailsCommande}\n*TOTAL : ${total.toLocaleString("fr-FR")} FCFA*\n\n(J'effectue le dépôt Wave/OM au 77 075 90 80 et je vous envoie mes photos ici)`;
-
-    const urlWhatsApp = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(message);
-    window.open(urlWhatsApp, "_blank");
-});
 
 
 

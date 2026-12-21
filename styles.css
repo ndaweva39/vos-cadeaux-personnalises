@@ -344,6 +344,155 @@ footer {
     border-radius: 0;
     clip-path: path("M 47.5 85 C 47.5 85 5 55 5 28 C 5 12 18 3 30 3 C 39 3 45 9 47.5 16 C 50 9 56 3 65 3 C 77 3 90 12 90 28 C 90 55 47.5 85 47.5 85 Z");
 }
+/* Fiche produit style YourSurprise simplifié */
+.fiche-produit-conteneur {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 30px auto;
+    max-width: 1000px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.fiche-produit-grille {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.fiche-galerie {
+    display: flex;
+    gap: 12px;
+}
+
+.fiche-miniatures {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fiche-miniatures img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid #ddd;
+    transition: border-color 0.2s;
+}
+
+.fiche-miniatures img.active,
+.fiche-miniatures img:hover {
+    border-color: #e63946;
+}
+
+.fiche-image-principale {
+    position: relative;
+    flex: 1;
+}
+
+.fiche-image-principale img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+.apercu-texte-badge {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.92);
+    color: #222;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    white-space: nowrap;
+}
+
+.badge-stock {
+    display: inline-block;
+    background-color: #e8f8f0;
+    color: #157347;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.fiche-prix {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #e63946;
+    margin: 5px 0;
+}
+
+.champ-fiche {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.resume-total {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+    border-left: 4px solid #25D366;
+}
+
+.btn-commander-wa {
+    width: 100%;
+    background-color: #25D366;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-commander-wa:hover {
+    background-color: #1ebe5d;
+}
+
+/* Adaptation mobile */
+@media (max-width: 768px) {
+    .fiche-produit-grille {
+        grid-template-columns: 1fr;
+    }
+    .fiche-galerie {
+        flex-direction: column-reverse;
+    }
+    .fiche-miniatures {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+/* Aperçu de la photo importée par le client sur le cadeau */
+#apercu-photo-client {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+}
 
 
 
